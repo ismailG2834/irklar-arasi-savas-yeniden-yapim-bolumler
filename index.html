@@ -1500,22 +1500,45 @@
     $('#opening-progress').textContent = '01 / 03';
     openingAudio.volume = 0.55;
     openingAudio.currentTime = 0;
-    openingAudio.play().catch(() => {
-      // Returning visitors may enter the intro without a fresh user gesture.
-      // Offer one interaction-based retry so mobile browser autoplay policies do not silently remove the intro music.
-      if (state.openingAudioRetryBound) return;
-      state.openingAudioRetryBound = true;
-      const retryOpeningAudio = () => {
-        if (state.openingDone || openingScreen.classList.contains('hidden')) return;
-        openingAudio.currentTime = 0;
-        openingAudio.play().catch(() => {});
+    
+    openingAudio.play().catch((initialError) => {
+      console.warn('Opening audio autoplay failed:', initialError);
+
+      let retryPending = false;
+
+      const removeRetryListeners = () => {
+        document.removeEventListener('pointerdown', retryOpeningAudio, true);
+        document.removeEventListener('keydown', retryOpeningAudio, true);
       };
-      document.addEventListener('pointerdown', retryOpeningAudio, { once: true });
-      document.addEventListener('keydown', retryOpeningAudio, { once: true });
-      toast(state.lang === 'tr'
-        ? 'Açılış müziği için ekrana bir kez dokunun.'
-        : 'Tap the screen once to enable the opening music.', 'error');
+
+      const retryOpeningAudio = () => {
+        if (state.openingDone || openingScreen.classList.contains('hidden')) {
+          removeRetryListeners();
+          return;
+        }
+
+        if (!openingAudio.paused) {
+          removeRetryListeners();
+          return;
+        }
+
+        if (retryPending) return;
+
+        retryPending = true;
+
+        openingAudio.play().then(() => {
+          retryPending = false;
+          removeRetryListeners();
+        }).catch((retryError) => {
+          retryPending = false;
+          console.warn('Opening audio retry failed:', retryError);
+        });
+      };
+
+      document.addEventListener('pointerdown', retryOpeningAudio, true);
+      document.addEventListener('keydown', retryOpeningAudio, true);
     });
+
     state.openingTimer.push(setTimeout(() => {
       $('#opening-welcome').classList.add('hidden');
       $('#opening-present').classList.remove('hidden');
