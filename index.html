@@ -1801,5 +1801,369 @@
 })();
 
   </script>
+  
+<script>
+(() => {
+  "use strict";
+
+  if (window.__ISMG_PWA_INITIALIZED__) return;
+  window.__ISMG_PWA_INITIALIZED__ = true;
+
+  const $ = (id) => document.getElementById(id);
+  const site = $("site-shell");
+
+  const english = () =>
+    document.documentElement.lang.startsWith("en");
+
+  const tr = (turkish, englishText) =>
+    english() ? englishText : turkish;
+
+  const standalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  let installPrompt = null;
+  let registration = null;
+  let waitingWorker = null;
+  let updateInProgress = false;
+  let pendingUpdate = null;
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #ismg-pwa-install {
+      position:fixed;
+      z-index:1600;
+      right:14px;
+      bottom:calc(82px + env(safe-area-inset-bottom));
+      padding:11px 16px;
+      border:1px solid #f0c978;
+      border-radius:999px;
+      background:#d7a94b;
+      color:#17120a;
+      font:800 13px Arial,sans-serif;
+      box-shadow:0 8px 26px rgba(0,0,0,.38);
+      cursor:pointer;
+    }
+
+    #ismg-pwa-panel {
+      position:fixed;
+      z-index:1601;
+      right:14px;
+      bottom:calc(132px + env(safe-area-inset-bottom));
+      width:min(390px,calc(100vw - 28px));
+      box-sizing:border-box;
+      padding:17px;
+      border:1px solid rgba(215,169,75,.6);
+      border-radius:16px;
+      color:#f4f5f8;
+      background:linear-gradient(145deg,#191b23,#0b0c11);
+      box-shadow:0 18px 55px rgba(0,0,0,.5);
+      font:14px/1.5 Arial,sans-serif;
+    }
+
+    #ismg-pwa-panel[hidden],
+    #ismg-pwa-install[hidden] {
+      display:none!important;
+    }
+
+    #ismg-pwa-panel strong {
+      display:block;
+      color:#f0c978;
+      font-size:16px;
+      margin-bottom:7px;
+    }
+
+    #ismg-pwa-panel p {
+      color:#d0d2d8;
+      margin:0;
+    }
+
+    .ismg-pwa-actions {
+      display:flex;
+      gap:9px;
+      margin-top:15px;
+    }
+
+    .ismg-pwa-actions button {
+      padding:10px 13px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.2);
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    #ismg-pwa-accept {
+      background:#d7a94b;
+      color:#17120a;
+      border-color:#d7a94b;
+    }
+
+    #ismg-pwa-dismiss {
+      background:transparent;
+      color:#fff;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const installButton = document.createElement("button");
+  installButton.id = "ismg-pwa-install";
+  installButton.type = "button";
+  installButton.textContent = tr(
+    "Uygulamayı yükle",
+    "Install app"
+  );
+
+  document.body.appendChild(installButton);
+
+  const panel = document.createElement("section");
+  panel.id = "ismg-pwa-panel";
+  panel.hidden = true;
+  panel.setAttribute("role", "status");
+  panel.setAttribute("aria-live", "polite");
+
+  panel.innerHTML = `
+    <strong id="ismg-pwa-title"></strong>
+    <p id="ismg-pwa-message"></p>
+    <div class="ismg-pwa-actions">
+      <button id="ismg-pwa-accept" type="button"></button>
+      <button id="ismg-pwa-dismiss" type="button"></button>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const titleNode = $("ismg-pwa-title");
+  const messageNode = $("ismg-pwa-message");
+  const acceptButton = $("ismg-pwa-accept");
+  const dismissButton = $("ismg-pwa-dismiss");
+
+  let currentAction = null;
+
+  function siteVisible() {
+    return site && !site.classList.contains("hidden");
+  }
+
+  function updateInstallVisibility() {
+    installButton.hidden = standalone() || !siteVisible();
+  }
+
+  function hidePanel() {
+    panel.hidden = true;
+    currentAction = null;
+  }
+
+  function showPanel(title, message, label, action) {
+    titleNode.textContent = title;
+    messageNode.textContent = message;
+    acceptButton.textContent = label;
+    dismissButton.textContent = tr("Daha sonra", "Later");
+    currentAction = action;
+    panel.hidden = false;
+  }
+
+  dismissButton.addEventListener("click", hidePanel);
+
+  acceptButton.addEventListener("click", async () => {
+    if (!currentAction) return;
+
+    try {
+      await currentAction();
+    } catch (error) {
+      console.error("ISMG PWA action failed:", error);
+    }
+  });
+
+  if (site) {
+    const observer = new MutationObserver(() => {
+      updateInstallVisibility();
+
+      if (siteVisible() && pendingUpdate) {
+        const worker = pendingUpdate;
+        pendingUpdate = null;
+        showUpdatePrompt(worker);
+      }
+    });
+
+    observer.observe(site, {
+      attributes:true,
+      attributeFilter:["class"]
+    });
+  }
+
+  updateInstallVisibility();
+
+  function manualInstallHelp() {
+    const message =
+      /iphone|ipad|ipod/i.test(navigator.userAgent)
+        ? tr(
+            "Safari'de Paylaş menüsünü açıp Ana Ekrana Ekle seçeneğini kullanın.",
+            "Open Safari Share and select Add to Home Screen."
+          )
+        : tr(
+            "Chrome menüsünü (⋮) açın ve Uygulamayı yükle veya Ana ekrana ekle seçeneğini seçin.",
+            "Open Chrome menu (⋮) and choose Install app or Add to Home screen."
+          );
+
+    showPanel(
+      tr("İ-S-M-G uygulamasını yükle", "Install the ISMG app"),
+      message,
+      tr("Anladım", "Got it"),
+      hidePanel
+    );
+  }
+
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      manualInstallHelp();
+      return;
+    }
+
+    const promptEvent = installPrompt;
+    installPrompt = null;
+
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch (error) {
+      console.error("Install prompt failed:", error);
+      manualInstallHelp();
+    }
+
+    updateInstallVisibility();
+  });
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    updateInstallVisibility();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+    hidePanel();
+  });
+
+  function showUpdatePrompt(worker) {
+    if (!worker) return;
+
+    waitingWorker = worker;
+
+    if (!siteVisible()) {
+      pendingUpdate = worker;
+      return;
+    }
+
+    showPanel(
+      tr("Yeni güncelleme hazır!", "A new update is ready!"),
+      tr(
+        "İ-S-M-G uygulamasının yeni sürümü indirildi. Güncellemeyi şimdi uygulamak ister misiniz?",
+        "A new version of the ISMG app is ready. Would you like to install it now?"
+      ),
+      tr("Şimdi güncelle", "Update now"),
+      () => {
+        if (!waitingWorker) return;
+
+        updateInProgress = true;
+
+        waitingWorker.postMessage({
+          type:"SKIP_WAITING"
+        });
+      }
+    );
+  }
+
+  if (
+    "serviceWorker" in navigator &&
+    window.isSecureContext
+  ) {
+    let controllerChangeHandled = false;
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      () => {
+        if (updateInProgress && !controllerChangeHandled) {
+          controllerChangeHandled = true;
+          window.location.reload();
+        }
+      }
+    );
+
+    navigator.serviceWorker.register("./sw.js", {
+      scope:"./",
+      updateViaCache:"none"
+    }).then((reg) => {
+      registration = reg;
+
+      if (
+        registration.waiting &&
+        navigator.serviceWorker.controller
+      ) {
+        showUpdatePrompt(registration.waiting);
+      }
+
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker) return;
+
+        worker.addEventListener("statechange", () => {
+          if (
+            worker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            showUpdatePrompt(
+              registration.waiting || worker
+            );
+          }
+        });
+      });
+
+      async function checkForUpdate() {
+        if (
+          registration &&
+          document.visibilityState === "visible"
+        ) {
+          try {
+            await registration.update();
+          } catch (error) {
+            console.info(
+              "ISMG update check unavailable:",
+              error
+            );
+          }
+        }
+      }
+
+      window.addEventListener("pageshow", checkForUpdate);
+
+      document.addEventListener(
+        "visibilitychange",
+        checkForUpdate
+      );
+
+      window.setInterval(
+        checkForUpdate,
+        60 * 60 * 1000
+      );
+
+      console.info("ISMG PWA ready.");
+
+    }).catch((error) => {
+      console.error(
+        "ISMG Service Worker registration failed:",
+        error
+      );
+    });
+  } else {
+    console.warn(
+      "Service Workers are not supported in this context."
+    );
+  }
+
+})();
+</script>
+
 </body>
 </html>
