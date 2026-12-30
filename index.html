@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -9,16 +10,1023 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <style>
-:root{color-scheme:dark;--bg:#090a0e;--surface:#11131a;--surface-2:#171a23;--text:#f4f5f8;--muted:#a8adba;--line:rgba(255,255,255,.11);--accent:#d7a94b;--accent-2:#f0c978;--shadow:0 24px 70px rgba(0,0,0,.38);--radius:18px;--max:1220px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;line-height:1.65;overflow-x:hidden}body[data-theme="light"]{color-scheme:light;--bg:#f4f5f7;--surface:#fff;--surface-2:#e9ecf1;--text:#171923;--muted:#5e6471;--line:rgba(20,25,35,.13);--shadow:0 24px 70px rgba(20,25,35,.12)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;z-index:9999;top:10px;left:10px;padding:10px 15px;background:var(--accent);color:#111;border-radius:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.screen-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#07080c;color:#fff;padding:22px}.age-panel,.auth-panel{width:min(100%,480px);padding:clamp(26px,5vw,48px);background:linear-gradient(145deg,#171a24,#0c0d12);border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:var(--shadow);text-align:center}.age-mark{font:900 clamp(64px,15vw,94px)/1 Montserrat,sans-serif;letter-spacing:-.1em;color:#fff;margin:0 auto 18px}.age-mark span{color:var(--accent)}.eyebrow{margin:0 0 10px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.age-panel h1,.auth-panel h2{font:800 clamp(1.55rem,5vw,2.2rem)/1.2 Montserrat,sans-serif;margin:0 0 14px}.muted{color:var(--muted)}.age-panel .muted,.auth-panel .muted{margin:0 auto 22px;max-width:390px}.check-line{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.92rem;color:#eee;margin:22px 0}.check-line input{margin-top:5px;width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:9px;padding:12px 18px;font-weight:800;letter-spacing:.01em;transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease}.button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.22)}.button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}.button:disabled{opacity:.4;cursor:not-allowed}.button-primary{background:var(--accent);color:#17120a}.button-primary:hover:not(:disabled){background:var(--accent-2)}.button-wide{width:100%}.fine-print{font-size:.72rem;color:#999eab;margin:16px 0 0}.opening-screen{overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#22212a 0%,#0b0c11 44%,#030407 100%)}.opening-grain{position:absolute;inset:0;opacity:.15;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}.opening-scene{position:relative;z-index:1;text-align:center;width:min(100%,1000px);padding:28px;animation:sceneIn 1.3s both}.opening-scene h2{white-space:pre-line;font:900 clamp(2rem,7vw,5.7rem)/1.08 Montserrat,sans-serif;letter-spacing:.015em;margin:0;text-shadow:0 12px 50px rgba(0,0,0,.6)}.opening-kicker{font-size:.72rem;letter-spacing:.32em;color:var(--accent-2);margin:0 0 24px}.opening-rule{display:block;width:74px;height:2px;background:var(--accent);margin:30px auto 0}.opening-present h2{font-size:clamp(2.8rem,8vw,6.5rem)}.opening-present h2 span{color:var(--accent)}@keyframes sceneIn{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}.credits-roll{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(transparent 0%,#000 15%,#000 78%,transparent 100%)}.credits-inner{position:absolute;left:50%;top:100%;width:min(92%,700px);transform:translateX(-50%);text-align:center;animation:creditsUp 34s linear forwards}.credits-title{font:900 clamp(2rem,6vw,4rem) Montserrat,sans-serif;letter-spacing:.08em;margin:0 0 10px}.credits-subtitle{color:var(--accent);letter-spacing:.26em;margin:0 0 80px}.credit{display:flex;flex-direction:column;gap:5px;margin:0 auto 31px}.credit span{font-size:.72rem;letter-spacing:.2em;color:#aeb1ba}.credit strong{font:800 clamp(1.1rem,3.3vw,1.7rem) Montserrat,sans-serif;letter-spacing:.04em}.credits-end{font:900 clamp(1.5rem,5vw,3.2rem) Montserrat,sans-serif;margin:90px 0 60px;color:var(--accent)}@keyframes creditsUp{from{top:100%}to{top:-175%}}.opening-bottom{position:absolute;bottom:24px;left:28px;right:28px;display:flex;justify-content:space-between;color:#858995;font-size:.7rem;letter-spacing:.18em}.opening-skip{position:absolute;right:24px;bottom:55px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#ddd;padding:8px 13px;border-radius:6px;font-size:.75rem}.loading-screen{gap:13px;align-content:center;text-align:center}.loader-emblem{font:900 clamp(2.5rem,10vw,5.2rem) Montserrat,sans-serif;letter-spacing:.1em}.loader-emblem span{color:var(--accent)}.loading-screen>p{font-size:.7rem;letter-spacing:.35em;color:#aaa}.loader-track{width:min(250px,65vw);height:2px;background:#34353b;overflow:hidden}.loader-track span{display:block;height:100%;width:35%;background:var(--accent);animation:loadMove 1.4s ease-in-out infinite}@keyframes loadMove{from{transform:translateX(-110%)}to{transform:translateX(330%)}}.site-shell{min-height:100vh}.series-fixed-logo{position:fixed;z-index:50;left:25px;top:18px;width:112px;height:78px;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));pointer-events:none}.brand-fixed-logo{position:fixed;z-index:45;right:18px;bottom:14px;width:100px;height:68px;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));pointer-events:none}.asset-missing{visibility:hidden}.topbar{position:sticky;z-index:40;top:0;min-height:82px;padding:12px max(24px,calc((100vw - var(--max))/2));padding-left:160px;display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(180deg,rgba(5,6,9,.96),rgba(5,6,9,.82));border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(15px)}body[data-theme="light"] .topbar{background:rgba(255,255,255,.92);border-color:var(--line)}.main-nav,.top-controls{display:flex;align-items:center;gap:clamp(12px,2vw,25px)}.main-nav a{font-size:.86rem;color:#d7d9df;font-weight:600;transition:color .2s}.main-nav a:hover{color:var(--accent-2)}body[data-theme="light"] .main-nav a{color:var(--text)}.top-controls{gap:9px}.control-select,.account-button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#f4f5f8;border-radius:7px;padding:8px 10px;font-size:.77rem;font-weight:700}.control-select option{color:#111}.account-button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);padding:8px 13px}.audio-button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:8px 10px;font-size:.72rem;font-weight:700;white-space:nowrap} .audio-button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-2)}body[data-theme="light"] .control-select,body[data-theme="light"] .account-button,body[data-theme="light"] .audio-button{color:var(--text);border-color:var(--line);background:var(--surface)}.mobile-menu-button{display:none;background:transparent;color:var(--text);border:1px solid var(--line);padding:7px 10px;border-radius:7px}.hero{min-height:580px;position:relative;display:flex;align-items:center;overflow:hidden;padding:78px max(24px,calc((100vw - var(--max))/2));isolation:isolate}.hero-backdrop{position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 76% 40%,rgba(164,116,49,.18),transparent 38%),linear-gradient(90deg,#090a0e 0%,rgba(9,10,14,.92) 35%,rgba(9,10,14,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 27%),url("interracial-war-logo.png") no-repeat 80% 48%/min(45vw,520px) auto}.hero-content{max-width:650px;animation:heroEnter 1.2s both}.hero-content h1{white-space:pre-line;font:900 clamp(3.2rem,8.5vw,7.3rem)/.94 Montserrat,sans-serif;letter-spacing:-.065em;margin:10px 0 16px}.hero-subtitle{font:800 clamp(.95rem,2vw,1.45rem) Montserrat,sans-serif;letter-spacing:.23em;color:var(--accent-2);margin:0 0 16px}.hero-description{max-width:460px;color:#c4c7cf;margin:0 0 27px}.hero-meta{position:absolute;bottom:27px;left:max(24px,calc((100vw - var(--max))/2));display:flex;gap:18px;align-items:center;color:#aeb2bc;font-size:.72rem;letter-spacing:.1em}.hero-meta span:first-child{border:1px solid #c3c6ce;padding:1px 5px;color:#fff;font-weight:800}.content-section{width:min(calc(100% - 48px),var(--max));margin:0 auto;padding:58px 0 34px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-heading h2,.contact-inner h2{font:800 clamp(1.7rem,4vw,2.45rem)/1.15 Montserrat,sans-serif;margin:0}.section-note{font-size:.78rem;color:var(--muted)}.episode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.episode-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.episode-card:hover,.episode-card:focus-within{transform:translateY(-7px);border-color:rgba(215,169,75,.55);box-shadow:var(--shadow)}.episode-poster-link{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#242630,#101117)}.episode-poster{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease,filter .45s}.episode-card:hover .episode-poster{transform:scale(1.045);filter:brightness(.76)}.poster-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#17120a;opacity:0;transition:opacity .25s,transform .25s}.episode-card:hover .poster-play,.episode-card:focus-within .poster-play{opacity:1;transform:translate(-50%,-50%) scale(1)}.episode-number{position:absolute;left:14px;bottom:12px;font-size:.65rem;font-weight:800;letter-spacing:.16em;text-shadow:0 2px 8px #000}.episode-details{padding:18px 18px 20px}.episode-details h3,.season-info h3,.feedback-form h3,.public-feed h3{font:800 1.15rem Montserrat,sans-serif;margin:0 0 12px}.summary-label{font-size:.66rem;letter-spacing:.2em;font-weight:800;color:var(--accent);margin:0 0 7px}.episode-summary{color:var(--muted);font-size:.86rem;line-height:1.75;margin:0 0 16px}.text-link{font-weight:800;color:var(--accent-2);font-size:.82rem}.text-link:hover{text-decoration:underline}.season-section{padding-top:70px}.season-card{display:grid;grid-template-columns:minmax(230px,.75fr) 1.5fr;gap:clamp(20px,4vw,42px);background:linear-gradient(130deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:hidden}.season-art{position:relative;min-height:270px;overflow:hidden;border-radius:12px;background:#222}.season-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.season-tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.76);color:#fff;padding:7px 10px;font-size:.68rem;font-weight:900;letter-spacing:.16em;border:1px solid rgba(255,255,255,.3)}.season-info{align-self:center;padding:8px 4px}.season-info h3{font-size:1.55rem;margin-bottom:12px}.season-summary{color:var(--muted);font-size:.9rem;line-height:1.85;margin:0 0 18px}.season-specials{display:flex;flex-wrap:wrap;gap:8px}.season-specials span{padding:6px 9px;border:1px solid var(--line);border-radius:4px;color:var(--accent-2);font-size:.65rem;font-weight:800;letter-spacing:.08em}.rating-panel{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:20px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.rating-copy h3{font:800 1.1rem Montserrat,sans-serif;margin:0 0 6px}.rating-copy .muted{font-size:.8rem;margin:0}.rating-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rating-average{display:flex;flex-direction:column;min-width:90px}.rating-average strong{font:900 1.8rem Montserrat,sans-serif;color:var(--accent-2)}.rating-average span{font-size:.65rem;color:var(--muted)}.rating-select,.feedback-form select,.feedback-form textarea{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px}.community-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:22px}.feedback-form,.public-feed{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.feedback-form{display:flex;flex-direction:column;gap:9px}.feedback-form label{font-size:.78rem;color:var(--muted);font-weight:700}.feedback-form select,.feedback-form textarea{width:100%}.feedback-form textarea{resize:vertical;min-height:88px}.form-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.form-bottom span{font-size:.72rem;color:var(--muted)}.form-hint{margin:0;color:var(--muted);font-size:.7rem}.feed-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.feed-heading h3{margin:0}.refresh-button,.later-button{background:transparent;border:0;color:var(--accent-2);font-weight:800;font-size:.78rem;padding:8px}.feedback-list{display:grid;gap:10px;margin-top:15px;max-height:420px;overflow:auto}.feedback-item{padding:13px 14px;background:var(--surface-2);border-radius:9px;border-left:3px solid var(--accent)}.feedback-item-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:5px}.feedback-category{font-size:.65rem;letter-spacing:.1em;font-weight:900;color:var(--accent-2);text-transform:uppercase}.feedback-date{font-size:.65rem;color:var(--muted)}.feedback-item p{margin:0;font-size:.86rem;overflow-wrap:anywhere}.empty-state{color:var(--muted);font-size:.82rem;padding:18px;text-align:center}.contact-section{margin-top:56px;padding:56px 24px;background:linear-gradient(120deg,#14151c,#0a0b10);border-top:1px solid rgba(255,255,255,.07)}body[data-theme="light"] .contact-section{background:#e7e9ee}.contact-inner{width:min(100%,var(--max));margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-label,.social-group-label{font-size:.68rem;letter-spacing:.16em;color:var(--muted);font-weight:800;margin:24px 0 6px}.contact-email{font:700 clamp(1.1rem,2.5vw,1.5rem) Montserrat,sans-serif;color:var(--accent-2)}.social-column{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.social-column h3{font:800 1rem Montserrat,sans-serif;margin:0}.social-group-label{margin:12px 0 0}.social-column a{font-size:.84rem;color:var(--muted)}.social-column a:hover{color:var(--accent-2)}.site-footer{padding:24px 130px 26px 24px;text-align:center;color:var(--muted);font-size:.72rem}.site-footer p{margin:5px 0}.site-footer strong{color:var(--text)}.footer-note{font-size:.65rem}.auth-modal{z-index:1200;background:rgba(0,0,0,.76);backdrop-filter:blur(9px)}.auth-panel{position:relative}.modal-close{position:absolute;right:13px;top:11px;background:transparent;border:0;color:#ccc;font-size:1.8rem;line-height:1}.google-button{background:#fff;color:#222;border:1px solid #ddd;margin:5px 0}.google-button:hover{background:#f2f2f2}.google-g{font:900 1.2rem Arial;color:#4285f4}.later-button{display:block;margin:7px auto 0}.toast-region{position:fixed;z-index:1500;bottom:20px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(calc(100% - 28px),440px);pointer-events:none}.toast{padding:12px 16px;background:#191c25;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:10px;box-shadow:var(--shadow);font-size:.82rem;animation:toastIn .25s both}.toast.error{border-color:#b94b4b}.toast.success{border-color:#4d9b70}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes heroEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.topbar{padding-left:145px;gap:10px}.main-nav{gap:12px}.main-nav a{font-size:.76rem}.top-controls{gap:6px}.control-select,.account-button{font-size:.7rem;padding:7px 8px}.episode-grid{gap:14px}.episode-details{padding:14px}.season-card{grid-template-columns:minmax(190px,.7fr) 1.3fr}.rating-panel{align-items:flex-start;flex-direction:column}.rating-controls{width:100%}}
-@media(max-width:640px){html{scroll-padding-top:72px}.series-fixed-logo{left:12px;top:7px;width:76px;height:58px}.brand-fixed-logo{right:8px;bottom:6px;width:70px;height:48px}.topbar{min-height:67px;padding:8px 12px 8px 96px;gap:8px}.mobile-menu-button{display:block;order:0}.main-nav{display:none;position:absolute;top:66px;left:10px;right:10px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:11px 10px;border-bottom:1px solid var(--line);font-size:.88rem}.main-nav a:last-child{border:0}.top-controls{margin-left:auto}.theme-select{max-width:88px}.account-button{max-width:104px;white-space:normal;line-height:1.2}.audio-button{max-width:78px;white-space:normal;line-height:1.15;font-size:.62rem;padding:6px}.hero{min-height:560px;padding:90px 23px 75px;align-items:center}.hero-backdrop{background:radial-gradient(ellipse at 80% 30%,rgba(164,116,49,.17),transparent 43%),linear-gradient(90deg,#090a0e 0%,rgba(9,10,14,.83) 70%,rgba(9,10,14,.58) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 32%),url("interracial-war-logo.png") no-repeat 90% 20%/min(70vw,320px) auto}.hero-content h1{font-size:clamp(3.1rem,15vw,5rem)}.hero-subtitle{letter-spacing:.12em}.hero-meta{left:23px;bottom:20px;gap:10px;font-size:.58rem}.content-section{width:calc(100% - 30px);padding:43px 0 20px}.section-heading{align-items:flex-start;flex-direction:column;gap:7px}.section-heading h2{font-size:1.8rem}.episode-grid{grid-template-columns:1fr;gap:15px}.episode-poster-link{aspect-ratio:16/8.8}.episode-details{padding:16px}.episode-summary{font-size:.83rem}.poster-play{opacity:1;transform:translate(-50%,-50%) scale(.9)}.season-card{grid-template-columns:1fr;padding:12px;gap:17px}.season-art{min-height:235px;aspect-ratio:16/9}.season-info{padding:5px}.season-summary{font-size:.83rem}.rating-panel{padding:17px}.rating-controls{gap:8px}.rating-select{flex:1;min-width:100px}.rating-controls .button{flex:1}.community-grid{grid-template-columns:1fr}.feedback-form,.public-feed{padding:17px}.contact-section{padding:42px 20px}.contact-inner{grid-template-columns:1fr;gap:32px}.site-footer{padding:22px 85px 24px 14px;font-size:.66rem}.opening-scene{padding:20px}.opening-kicker{font-size:.6rem;letter-spacing:.2em}.credit{margin-bottom:25px}.opening-skip{right:12px;bottom:50px}.opening-bottom{left:15px;right:15px;bottom:18px;font-size:.58rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>:root{
+  color-scheme:dark;
+  --bg:#090a0e;
+  --surface:#11131a;
+  --surface-2:#171a23;
+  --text:#f4f5f8;
+  --muted:#a8adba;
+  --line:rgba(255,255,255,.11);
+  --accent:#d7a94b;
+  --accent-2:#f0c978;
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  --radius:18px;
+  --max:1220px
+}*{
+  box-sizing:border-box
+}html{
+  scroll-behavior:smooth;
+  scroll-padding-top:92px
+}body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",Arial,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden
+}body[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f5f7;
+  --surface:#fff;
+  --surface-2:#e9ecf1;
+  --text:#171923;
+  --muted:#5e6471;
+  --line:rgba(20,25,35,.13);
+  --shadow:0 24px 70px rgba(20,25,35,.12)
+}a{
+  color:inherit;
+  text-decoration:none
+}button,input,select,textarea{
+  font:inherit
+}button,a,select{
+  -webkit-tap-highlight-color:transparent
+}button{
+  cursor:pointer
+}.hidden{
+  display:none!important
+}.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0
+}.skip-link{
+  position:fixed;
+  z-index:9999;
+  top:10px;
+  left:10px;
+  padding:10px 15px;
+  background:var(--accent);
+  color:#111;
+  border-radius:8px;
+  transform:translateY(-160%)
+}.skip-link:focus{
+  transform:translateY(0)
+}.screen-layer{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  background:#07080c;
+  color:#fff;
+  padding:22px
+}.age-panel,.auth-panel{
+  width:min(100%,480px);
+  padding:clamp(26px,5vw,48px);
+  background:linear-gradient(145deg,#171a24,#0c0d12);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  text-align:center
+}.age-mark{
+  font:900 clamp(64px,15vw,94px)/1 Montserrat,sans-serif;
+  letter-spacing:-.1em;
+  color:#fff;
+  margin:0 auto 18px
+}.age-mark span{
+  color:var(--accent)
+}.eyebrow{
+  margin:0 0 10px;
+  color:var(--accent);
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase
+}.age-panel h1,.auth-panel h2{
+  font:800 clamp(1.55rem,5vw,2.2rem)/1.2 Montserrat,sans-serif;
+  margin:0 0 14px
+}.muted{
+  color:var(--muted)
+}.age-panel .muted,.auth-panel .muted{
+  margin:0 auto 22px;
+  max-width:390px
+}.check-line{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  text-align:left;
+  font-size:.92rem;
+  color:#eee;
+  margin:22px 0
+}.check-line input{
+  margin-top:5px;
+  width:19px;
+  height:19px;
+  accent-color:var(--accent);
+  flex:0 0 auto
+}.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:800;
+  letter-spacing:.01em;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease
+}.button:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(0,0,0,.22)
+}.button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{
+  outline:3px solid var(--accent-2);
+  outline-offset:3px
+}.button:disabled{
+  opacity:.4;
+  cursor:not-allowed
+}.button-primary{
+  background:var(--accent);
+  color:#17120a
+}.button-primary:hover:not(:disabled){
+  background:var(--accent-2)
+}.button-wide{
+  width:100%
+}.fine-print{
+  font-size:.72rem;
+  color:#999eab;
+  margin:16px 0 0
+}.opening-screen{
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#22212a 0%,#0b0c11 44%,#030407 100%)
+}.opening-grain{
+  position:absolute;
+  inset:0;
+  opacity:.15;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")
+}.opening-scene{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  width:min(100%,1000px);
+  padding:28px;
+  animation:sceneIn 1.3s both
+}.opening-scene h2{
+  white-space:pre-line;
+  font:900 clamp(2rem,7vw,5.7rem)/1.08 Montserrat,sans-serif;
+  letter-spacing:.015em;
+  margin:0;
+  text-shadow:0 12px 50px rgba(0,0,0,.6)
+}.opening-kicker{
+  font-size:.72rem;
+  letter-spacing:.32em;
+  color:var(--accent-2);
+  margin:0 0 24px
+}.opening-rule{
+  display:block;
+  width:74px;
+  height:2px;
+  background:var(--accent);
+  margin:30px auto 0
+}.opening-present h2{
+  font-size:clamp(2.8rem,8vw,6.5rem)
+}.opening-present h2 span{
+  color:var(--accent)
+}@keyframes sceneIn{
+  from{
+    opacity:0;
+    transform:translateY(22px);
+    filter:blur(8px)
+  }to{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0)
+  }
+}.credits-roll{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  mask-image:linear-gradient(transparent 0%,#000 15%,#000 78%,transparent 100%)
+}.credits-inner{
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:min(92%,700px);
+  transform:translateX(-50%);
+  text-align:center;
+  animation:creditsUp 34s linear forwards
+}.credits-title{
+  font:900 clamp(2rem,6vw,4rem) Montserrat,sans-serif;
+  letter-spacing:.08em;
+  margin:0 0 10px
+}.credits-subtitle{
+  color:var(--accent);
+  letter-spacing:.26em;
+  margin:0 0 80px
+}.credit{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:0 auto 31px
+}.credit span{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  color:#aeb1ba
+}.credit strong{
+  font:800 clamp(1.1rem,3.3vw,1.7rem) Montserrat,sans-serif;
+  letter-spacing:.04em
+}.credits-end{
+  font:900 clamp(1.5rem,5vw,3.2rem) Montserrat,sans-serif;
+  margin:90px 0 60px;
+  color:var(--accent)
+}@keyframes creditsUp{
+  from{
+    top:100%
+  }to{
+    top:-175%
+  }
+}.opening-bottom{
+  position:absolute;
+  bottom:24px;
+  left:28px;
+  right:28px;
+  display:flex;
+  justify-content:space-between;
+  color:#858995;
+  font-size:.7rem;
+  letter-spacing:.18em
+}.opening-skip{
+  position:absolute;
+  right:24px;
+  bottom:55px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,.3);
+  color:#ddd;
+  padding:8px 13px;
+  border-radius:6px;
+  font-size:.75rem
+}.loading-screen{
+  gap:13px;
+  align-content:center;
+  text-align:center
+}.loader-emblem{
+  font:900 clamp(2.5rem,10vw,5.2rem) Montserrat,sans-serif;
+  letter-spacing:.1em
+}.loader-emblem span{
+  color:var(--accent)
+}.loading-screen>p{
+  font-size:.7rem;
+  letter-spacing:.35em;
+  color:#aaa
+}.loader-track{
+  width:min(250px,65vw);
+  height:2px;
+  background:#34353b;
+  overflow:hidden
+}.loader-track span{
+  display:block;
+  height:100%;
+  width:35%;
+  background:var(--accent);
+  animation:loadMove 1.4s ease-in-out infinite
+}@keyframes loadMove{
+  from{
+    transform:translateX(-110%)
+  }to{
+    transform:translateX(330%)
+  }
+}.site-shell{
+  min-height:100vh
+}.series-fixed-logo{
+  position:fixed;
+  z-index:50;
+  left:25px;
+  top:18px;
+  width:112px;
+  height:78px;
+  object-fit:contain;
+  object-position:left center;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));
+  pointer-events:none
+}.brand-fixed-logo{
+  position:fixed;
+  z-index:45;
+  right:18px;
+  bottom:14px;
+  width:100px;
+  height:68px;
+  object-fit:contain;
+  object-position:right bottom;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));
+  pointer-events:none
+}.asset-missing{
+  visibility:hidden
+}.topbar{
+  position:sticky;
+  z-index:40;
+  top:0;
+  min-height:82px;
+  padding:12px max(24px,calc((100vw - var(--max))/2));
+  padding-left:160px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  background:linear-gradient(180deg,rgba(5,6,9,.96),rgba(5,6,9,.82));
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(15px)
+}body[data-theme="light"] .topbar{
+  background:rgba(255,255,255,.92);
+  border-color:var(--line)
+}.main-nav,.top-controls{
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,2vw,25px)
+}.main-nav a{
+  font-size:.86rem;
+  color:#d7d9df;
+  font-weight:600;
+  transition:color .2s
+}.main-nav a:hover{
+  color:var(--accent-2)
+}body[data-theme="light"] .main-nav a{
+  color:var(--text)
+}.top-controls{
+  gap:9px
+}.control-select,.account-button{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  color:#f4f5f8;
+  border-radius:7px;
+  padding:8px 10px;
+  font-size:.77rem;
+  font-weight:700
+}.control-select option{
+  color:#111
+}.account-button{
+  background:transparent;
+  color:#fff;
+  border-color:rgba(255,255,255,.3);
+  padding:8px 13px
+}.audio-button{
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:7px;
+  padding:8px 10px;
+  font-size:.72rem;
+  font-weight:700;
+  white-space:nowrap
+} .audio-button[aria-pressed="true"]{
+  border-color:var(--accent);
+  color:var(--accent-2)
+}body[data-theme="light"] .control-select,body[data-theme="light"] .account-button,body[data-theme="light"] .audio-button{
+  color:var(--text);
+  border-color:var(--line);
+  background:var(--surface)
+}.mobile-menu-button{
+  display:none;
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:7px 10px;
+  border-radius:7px
+}.hero{
+  min-height:580px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:78px max(24px,calc((100vw - var(--max))/2));
+  isolation:isolate
+}.hero-backdrop{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  background:radial-gradient(ellipse at 76% 40%,rgba(164,116,49,.18),transparent 38%),linear-gradient(90deg,#090a0e 0%,rgba(9,10,14,.92) 35%,rgba(9,10,14,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 27%),url("interracial-war-logo.png") no-repeat 80% 48%/min(45vw,520px) auto
+}.hero-content{
+  max-width:650px;
+  animation:heroEnter 1.2s both
+}.hero-content h1{
+  white-space:pre-line;
+  font:900 clamp(3.2rem,8.5vw,7.3rem)/.94 Montserrat,sans-serif;
+  letter-spacing:-.065em;
+  margin:10px 0 16px
+}.hero-subtitle{
+  font:800 clamp(.95rem,2vw,1.45rem) Montserrat,sans-serif;
+  letter-spacing:.23em;
+  color:var(--accent-2);
+  margin:0 0 16px
+}.hero-description{
+  max-width:460px;
+  color:#c4c7cf;
+  margin:0 0 27px
+}.hero-meta{
+  position:absolute;
+  bottom:27px;
+  left:max(24px,calc((100vw - var(--max))/2));
+  display:flex;
+  gap:18px;
+  align-items:center;
+  color:#aeb2bc;
+  font-size:.72rem;
+  letter-spacing:.1em
+}.hero-meta span:first-child{
+  border:1px solid #c3c6ce;
+  padding:1px 5px;
+  color:#fff;
+  font-weight:800
+}.content-section{
+  width:min(calc(100% - 48px),var(--max));
+  margin:0 auto;
+  padding:58px 0 34px
+}.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:24px
+}.section-heading h2,.contact-inner h2{
+  font:800 clamp(1.7rem,4vw,2.45rem)/1.15 Montserrat,sans-serif;
+  margin:0
+}.section-note{
+  font-size:.78rem;
+  color:var(--muted)
+}.episode-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px
+}.episode-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease
+}.episode-card:hover,.episode-card:focus-within{
+  transform:translateY(-7px);
+  border-color:rgba(215,169,75,.55);
+  box-shadow:var(--shadow)
+}.episode-poster-link{
+  display:block;
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg,#242630,#101117)
+}.episode-poster{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .45s ease,filter .45s
+}.episode-card:hover .episode-poster{
+  transform:scale(1.045);
+  filter:brightness(.76)
+}.poster-play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.8);
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--accent);
+  color:#17120a;
+  opacity:0;
+  transition:opacity .25s,transform .25s
+}.episode-card:hover .poster-play,.episode-card:focus-within .poster-play{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1)
+}.episode-number{
+  position:absolute;
+  left:14px;
+  bottom:12px;
+  font-size:.65rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-shadow:0 2px 8px #000
+}.episode-details{
+  padding:18px 18px 20px
+}.episode-details h3,.season-info h3,.feedback-form h3,.public-feed h3{
+  font:800 1.15rem Montserrat,sans-serif;
+  margin:0 0 12px
+}.summary-label{
+  font-size:.66rem;
+  letter-spacing:.2em;
+  font-weight:800;
+  color:var(--accent);
+  margin:0 0 7px
+}.episode-summary{
+  color:var(--muted);
+  font-size:.86rem;
+  line-height:1.75;
+  margin:0 0 16px
+}.text-link{
+  font-weight:800;
+  color:var(--accent-2);
+  font-size:.82rem
+}.text-link:hover{
+  text-decoration:underline
+}.season-section{
+  padding-top:70px
+}.season-card{
+  display:grid;
+  grid-template-columns:minmax(230px,.75fr) 1.5fr;
+  gap:clamp(20px,4vw,42px);
+  background:linear-gradient(130deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  overflow:hidden
+}.season-art{
+  position:relative;
+  min-height:270px;
+  overflow:hidden;
+  border-radius:12px;
+  background:#222
+}.season-art img{
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover
+}.season-tag{
+  position:absolute;
+  left:14px;
+  bottom:14px;
+  background:rgba(0,0,0,.76);
+  color:#fff;
+  padding:7px 10px;
+  font-size:.68rem;
+  font-weight:900;
+  letter-spacing:.16em;
+  border:1px solid rgba(255,255,255,.3)
+}.season-info{
+  align-self:center;
+  padding:8px 4px
+}.season-info h3{
+  font-size:1.55rem;
+  margin-bottom:12px
+}.season-summary{
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.85;
+  margin:0 0 18px
+}.season-specials{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}.season-specials span{
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  color:var(--accent-2);
+  font-size:.65rem;
+  font-weight:800;
+  letter-spacing:.08em
+}.rating-panel{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  margin-top:20px;
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius)
+}.rating-copy h3{
+  font:800 1.1rem Montserrat,sans-serif;
+  margin:0 0 6px
+}.rating-copy .muted{
+  font-size:.8rem;
+  margin:0
+}.rating-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap
+}.rating-average{
+  display:flex;
+  flex-direction:column;
+  min-width:90px
+}.rating-average strong{
+  font:900 1.8rem Montserrat,sans-serif;
+  color:var(--accent-2)
+}.rating-average span{
+  font-size:.65rem;
+  color:var(--muted)
+}.rating-select,.feedback-form select,.feedback-form textarea{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:8px;
+  padding:10px 12px
+}.community-grid{
+  display:grid;
+  grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);
+  gap:22px
+}.feedback-form,.public-feed{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px
+}.feedback-form{
+  display:flex;
+  flex-direction:column;
+  gap:9px
+}.feedback-form label{
+  font-size:.78rem;
+  color:var(--muted);
+  font-weight:700
+}.feedback-form select,.feedback-form textarea{
+  width:100%
+}.feedback-form textarea{
+  resize:vertical;
+  min-height:88px
+}.form-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px
+}.form-bottom span{
+  font-size:.72rem;
+  color:var(--muted)
+}.form-hint{
+  margin:0;
+  color:var(--muted);
+  font-size:.7rem
+}.feed-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px
+}.feed-heading h3{
+  margin:0
+}.refresh-button,.later-button{
+  background:transparent;
+  border:0;
+  color:var(--accent-2);
+  font-weight:800;
+  font-size:.78rem;
+  padding:8px
+}.feedback-list{
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+  max-height:420px;
+  overflow:auto
+}.feedback-item{
+  padding:13px 14px;
+  background:var(--surface-2);
+  border-radius:9px;
+  border-left:3px solid var(--accent)
+}.feedback-item-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:5px
+}.feedback-category{
+  font-size:.65rem;
+  letter-spacing:.1em;
+  font-weight:900;
+  color:var(--accent-2);
+  text-transform:uppercase
+}.feedback-date{
+  font-size:.65rem;
+  color:var(--muted)
+}.feedback-item p{
+  margin:0;
+  font-size:.86rem;
+  overflow-wrap:anywhere
+}.empty-state{
+  color:var(--muted);
+  font-size:.82rem;
+  padding:18px;
+  text-align:center
+}.contact-section{
+  margin-top:56px;
+  padding:56px 24px;
+  background:linear-gradient(120deg,#14151c,#0a0b10);
+  border-top:1px solid rgba(255,255,255,.07)
+}body[data-theme="light"] .contact-section{
+  background:#e7e9ee
+}.contact-inner{
+  width:min(100%,var(--max));
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px
+}.contact-label,.social-group-label{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  color:var(--muted);
+  font-weight:800;
+  margin:24px 0 6px
+}.contact-email{
+  font:700 clamp(1.1rem,2.5vw,1.5rem) Montserrat,sans-serif;
+  color:var(--accent-2)
+}.social-column{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px
+}.social-column h3{
+  font:800 1rem Montserrat,sans-serif;
+  margin:0
+}.social-group-label{
+  margin:12px 0 0
+}.social-column a{
+  font-size:.84rem;
+  color:var(--muted)
+}.social-column a:hover{
+  color:var(--accent-2)
+}.site-footer{
+  padding:24px 130px 26px 24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.72rem
+}.site-footer p{
+  margin:5px 0
+}.site-footer strong{
+  color:var(--text)
+}.footer-note{
+  font-size:.65rem
+}.auth-modal{
+  z-index:1200;
+  background:rgba(0,0,0,.76);
+  backdrop-filter:blur(9px)
+}.auth-panel{
+  position:relative
+}.modal-close{
+  position:absolute;
+  right:13px;
+  top:11px;
+  background:transparent;
+  border:0;
+  color:#ccc;
+  font-size:1.8rem;
+  line-height:1
+}.google-button{
+  background:#fff;
+  color:#222;
+  border:1px solid #ddd;
+  margin:5px 0
+}.google-button:hover{
+  background:#f2f2f2
+}.google-g{
+  font:900 1.2rem Arial;
+  color:#4285f4
+}.later-button{
+  display:block;
+  margin:7px auto 0
+}.toast-region{
+  position:fixed;
+  z-index:1500;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:grid;
+  gap:8px;
+  width:min(calc(100% - 28px),440px);
+  pointer-events:none
+}.toast{
+  padding:12px 16px;
+  background:#191c25;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  font-size:.82rem;
+  animation:toastIn .25s both
+}.toast.error{
+  border-color:#b94b4b
+}.toast.success{
+  border-color:#4d9b70
+}@keyframes toastIn{
+  from{
+    opacity:0;
+    transform:translateY(8px)
+  }to{
+    opacity:1;
+    transform:translateY(0)
+  }
+}@keyframes heroEnter{
+  from{
+    opacity:0;
+    transform:translateY(20px)
+  }to{
+    opacity:1;
+    transform:translateY(0)
+  }
+}
+@media(max-width:900px){
+  .topbar{
+    padding-left:145px;
+    gap:10px
+  }.main-nav{
+    gap:12px
+  }.main-nav a{
+    font-size:.76rem
+  }.top-controls{
+    gap:6px
+  }.control-select,.account-button{
+    font-size:.7rem;
+    padding:7px 8px
+  }.episode-grid{
+    gap:14px
+  }.episode-details{
+    padding:14px
+  }.season-card{
+    grid-template-columns:minmax(190px,.7fr) 1.3fr
+  }.rating-panel{
+    align-items:flex-start;
+    flex-direction:column
+  }.rating-controls{
+    width:100%
+  }
+}
+@media(max-width:640px){
+  html{
+    scroll-padding-top:72px
+  }.series-fixed-logo{
+    left:12px;
+    top:7px;
+    width:76px;
+    height:58px
+  }.brand-fixed-logo{
+    right:8px;
+    bottom:6px;
+    width:70px;
+    height:48px
+  }.topbar{
+    min-height:67px;
+    padding:8px 12px 8px 96px;
+    gap:8px
+  }.mobile-menu-button{
+    display:block;
+    order:0
+  }.main-nav{
+    display:none;
+    position:absolute;
+    top:66px;
+    left:10px;
+    right:10px;
+    padding:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0
+  }.main-nav.open{
+    display:flex
+  }.main-nav a{
+    padding:11px 10px;
+    border-bottom:1px solid var(--line);
+    font-size:.88rem
+  }.main-nav a:last-child{
+    border:0
+  }.top-controls{
+    margin-left:auto
+  }.theme-select{
+    max-width:88px
+  }.account-button{
+    max-width:104px;
+    white-space:normal;
+    line-height:1.2
+  }.audio-button{
+    max-width:78px;
+    white-space:normal;
+    line-height:1.15;
+    font-size:.62rem;
+    padding:6px
+  }.hero{
+    min-height:560px;
+    padding:90px 23px 75px;
+    align-items:center
+  }.hero-backdrop{
+    background:radial-gradient(ellipse at 80% 30%,rgba(164,116,49,.17),transparent 43%),linear-gradient(90deg,#090a0e 0%,rgba(9,10,14,.83) 70%,rgba(9,10,14,.58) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 32%),url("interracial-war-logo.png") no-repeat 90% 20%/min(70vw,320px) auto
+  }.hero-content h1{
+    font-size:clamp(3.1rem,15vw,5rem)
+  }.hero-subtitle{
+    letter-spacing:.12em
+  }.hero-meta{
+    left:23px;
+    bottom:20px;
+    gap:10px;
+    font-size:.58rem
+  }.content-section{
+    width:calc(100% - 30px);
+    padding:43px 0 20px
+  }.section-heading{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:7px
+  }.section-heading h2{
+    font-size:1.8rem
+  }.episode-grid{
+    grid-template-columns:1fr;
+    gap:15px
+  }.episode-poster-link{
+    aspect-ratio:16/8.8
+  }.episode-details{
+    padding:16px
+  }.episode-summary{
+    font-size:.83rem
+  }.poster-play{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(.9)
+  }.season-card{
+    grid-template-columns:1fr;
+    padding:12px;
+    gap:17px
+  }.season-art{
+    min-height:235px;
+    aspect-ratio:16/9
+  }.season-info{
+    padding:5px
+  }.season-summary{
+    font-size:.83rem
+  }.rating-panel{
+    padding:17px
+  }.rating-controls{
+    gap:8px
+  }.rating-select{
+    flex:1;
+    min-width:100px
+  }.rating-controls .button{
+    flex:1
+  }.community-grid{
+    grid-template-columns:1fr
+  }.feedback-form,.public-feed{
+    padding:17px
+  }.contact-section{
+    padding:42px 20px
+  }.contact-inner{
+    grid-template-columns:1fr;
+    gap:32px
+  }.site-footer{
+    padding:22px 85px 24px 14px;
+    font-size:.66rem
+  }.opening-scene{
+    padding:20px
+  }.opening-kicker{
+    font-size:.6rem;
+    letter-spacing:.2em
+  }.credit{
+    margin-bottom:25px
+  }.opening-skip{
+    right:12px;
+    bottom:50px
+  }.opening-bottom{
+    left:15px;
+    right:15px;
+    bottom:18px;
+    font-size:.58rem
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important
+  }
+}
 
-.copyright-fixed{position:fixed;z-index:46;left:18px;bottom:17px;display:flex;gap:5px;align-items:center;color:#e6e7eb;font-size:.68rem;text-shadow:0 2px 8px #000;pointer-events:none}.copyright-fixed strong{font-weight:800;letter-spacing:.03em}@media(max-width:640px){.copyright-fixed{left:10px;bottom:10px;font-size:.57rem}}
-
-  </style>
+.copyright-fixed{
+  position:fixed;
+  z-index:46;
+  left:18px;
+  bottom:17px;
+  display:flex;
+  gap:5px;
+  align-items:center;
+  color:#e6e7eb;
+  font-size:.68rem;
+  text-shadow:0 2px 8px #000;
+  pointer-events:none
+}.copyright-fixed strong{
+  font-weight:800;
+  letter-spacing:.03em
+}@media(max-width:640px){
+  .copyright-fixed{
+    left:10px;
+    bottom:10px;
+    font-size:.57rem
+  }
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">İçeriğe geç</a>
@@ -185,14 +1193,14 @@
 
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
   <audio id="opening-audio" src="opening-theme.mp3" preload="auto"></audio>
-  <audio id="main-audio" src="main-theme.mp3" preload="none" loop></audio>
+  <audio id="main-audio" src="main-theme.mp3" preload="auto" loop></audio>
 
   <script>
     /* Supabase config: fill these two values after creating your Supabase project.
        Never put a service_role or secret key here. Only the publishable/anon key is safe for browser use. */
     window.ISMG_CONFIG = {
-      SUPABASE_URL: "SUPABASE_PROJECT_URL_BURAYA",
-      SUPABASE_ANON_KEY: "SUPABASE_PUBLISHABLE_OR_ANON_KEY_BURAYA"
+      SUPABASE_URL: "https://hvgkmesfdlaspndwvzii.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_mikH3OSIRKw7AqOurvbu6w_KMC2x217"
     };
   </script>
   <script>
@@ -212,14 +1220,206 @@
 
   const translations = {
     tr: {
-      skip:'İçeriğe geç', ageEyebrow:'YAŞ SINIRLAMASI', ageTitle:'Yalnızca 18 yaş ve üzeri', ageText:'Bu kurgu serisi yetişkin izleyicilere yöneliktir. Devam etmek için 18 yaşında veya daha büyük olduğunuzu onaylayın.', ageCheck:'18 yaşında veya daha büyük olduğumu kabul ediyorum.', continue:'Devam et', ageDisclaimer:'Bu beyan, resmî kimlik doğrulaması değildir.', openingWelcomeKicker:'RESMÎ YENİDEN YAPIM ARŞİVİ', openingWelcome:'IRKLAR ARASI SAVAŞ\nBÖLÜM SİTESİNE HOŞ GELDİNİZ', presentKicker:'BİR İ-S-M-G YAPIM SUNUMU', presents:'SUNAR', creditsPresents:'SUNAR', creditScript:'SENARYO', creditStory:'HİKÂYE', creditPlot:'KONU', creditCharacter:'KARAKTER SENARYOLARI', creditAnimation:'ANİMASYON', creditAssistant:'YARDIMCI ANİMASYON', creditMusic:'MÜZİK', creditModel:'MODEL', creditModelEditing:'MODEL DÜZENLEME', creditProduction:'YAPIM', creditEditing:'KURGU', skipIntro:'Açılışı geç', loading:'YÜKLENİYOR', navEpisodes:'Bölümler', navSeasons:'Sezonlar', navCommunity:'Topluluk', navContact:'İletişim', themeAuto:'Otomatik', themeDark:'Siyah', themeLight:'Beyaz', signIn:'Google ile giriş', musicOn:'Müziği aç', musicOff:'Müziği kapat', copyrightOwner:'İ-S-M-G Yapım', backendMissing:'Supabase ayarları tamamlanmadı.', heroEyebrow:'İ-S-M-G YAPIM SUNAR', heroTitle:'IRKLAR ARASI\nSAVAŞ', heroSubtitle:'YENİDEN YAPIM BÖLÜMLERİ', heroDescription:'Hikâyeyi bölümler ve sezonlar boyunca keşfedin.', exploreEpisodes:'Bölümleri keşfet', heroMeta:'Kurgusal aksiyon serisi', catalogEyebrow:'SERİ ARŞİVİ', episodesTitle:'Bölümler', episodesNote:'1. Sezon · 3 bölüm', episode1Title:'1. Bölüm', episode2Title:'2. Bölüm', episode3Title:'3. Bölüm', summary:'ÖZET', watchEpisode:'Bölümü izle ↗', episode1Summary:"İlk bölümde Baran'ın geçmişte Kiara olduğunu ve nasıl bu hâle geldiğini öğreniyoruz. Uzaylı ırkında yaşanan kaosun nedenlerini, en büyük düşmanlarının kim olduğunu ve olayların nasıl bu noktaya geldiğini görüyoruz. Ayrıca uzaylı ırkındaki yasak aşkı öğrenen Baran, duruma müdahale ediyor. Baran ve arkadaşı Doruk, uzaylıları yok etmek için sağlam bir plan hazırlıyor. Ancak düşmanları Arkadaşlar Takımı, Baran'ı çağırıyor. Baran gittiğinde ise onun için zaman kısıtlanıyor.", episode2Summary:"İkinci bölümde Kıyametin Yazarı ve Rax ırkıyla tanışıyoruz. Uzaylılar, İskelet ırkının yerine baskın düzenlemek için plan yapar. Ancak bazı uzaylıların toplantıya katılmaması şüphe uyandırır. Bu sırada uzaylıların arasına sızan Doruk, suikast planını devreye sokar fakat Ali'ye yakalanır ve ölüm saniyeleri başlar. Kıyametin Yazarı ırkından Elif ile Aslan ırkından Baran arasında hesaplaşma başlar ve Elif için ölüm sayacı devreye girer. Son olarak Uzaylı Alp ile İskelet ırkından Ardin arasında hesaplaşma başlar ve Alp için ölüm tuzağı sayacı çalışmaya başlar.", episode3Summary:'Sezon finalinde Alp ve Solucan Alperen arasındaki mücadele devam ederken, Ali ve Doruk da ölümüne bir savaşa tutuşur. Aynı zamanda İskelet ırkına geçen Ayende, deneme sınavına girer.', seasonEyebrow:'TAM SEZON ARŞİVİ', seasonsTitle:'Sezonlar', seasonCount:'1 sezon', seasonTag:'1. SEZON', seasonSummaryLabel:'SEZON ÖZETİ', season1Title:'1. Sezon', season1Summary:"İlk sezonda Baran'ın geçmişte Kiara olduğunu ve geçmişine dair bilinmeyenleri öğreniyoruz. Uzaylı ırkında yaşanan kaos, düşmanlıklar ve yasak aşk olayların seyrini değiştirirken Baran ve Doruk, uzaylıları yok etmek için plan yapar. Ancak yaşanan baskın planları, suikast girişimleri ve beklenmedik karşılaşmalar işleri tehlikeli bir noktaya taşır. Baran ile Elif, Alp ile Ardin arasında hesaplaşmalar başlarken Doruk ve Ali ölümcül bir mücadeleye girer. Alp ve Solucan Alperen arasındaki savaş da devam eder. Bu sırada Ayende, İskelet ırkına geçerek deneme sınavına girer. Kıyametin Yazarı Nur ise Elif'in yerini bulur ve oraya gelmek üzeredir. Sezon boyunca Baran'ın geçmişini ve kim olduğunu daha yakından öğreniyoruz. iskelet ırkı ve uzaylı ırkının savaşı ise artık son noktaya gelir..", combined:'1–3 BÖLÜM BİRLEŞİMİ', remastered:'DÜZELTİLMİŞ KALİTE', hiddenScene:'GİZLİ SAHNE', communityRating:'TOPLULUK DEĞERLENDİRMESİ', rateSeason:'1. Sezon değerlendirmesi', ratingHelp:'0 ile 10 arasında, yarım puanlar dâhil bir değerlendirme seçin.', noRatings:'Henüz değerlendirme yok', submitRating:'Puanı gönder', communityEyebrow:'İZLEYİCİ KATILIMI', communityTitle:'Topluluk', publicPosts:'Herkese açık paylaşımlar', shareThought:'Fikrini paylaş', category:'Kategori', theory:'Teori', improvement:'İyileştirme önerisi', request:'İstek', requestNote:'İstek notu', yourMessage:'Gönderin', messagePlaceholder:'En fazla 100 karakter...', publish:'Yayımla', loginToPost:'Paylaşım yapmak için Google ile giriş gerekir.', communityFeed:'Topluluk paylaşımları', refresh:'Yenile', feedEmpty:'Henüz paylaşım yok. İlk paylaşımı sen yap.', contactEyebrow:'İ-S-M-G YAPIM', contactTitle:'Resmî iletişim', officialContact:'Resmî marka iletişimi', officialAccounts:'Resmî marka hesapları', rights:'Tüm hakları saklıdır.', modelThanks:"Karakter modelleri için Stumble Guys'a teşekkür ederiz.", fictionNotice:'Bu yapım kurgusal bir seridir. Stumble Guys, ilgili hak sahibinin markasıdır.', authTitle:'Oturum açın', authText:'Sezon değerlendirmesi ve topluluk paylaşımı için Google hesabınızla giriş yapın.', continueGoogle:'Google ile devam et', later:'Daha sonra', emailPrivacy:'E-posta adresiniz diğer ziyaretçilere gösterilmez. Kimlik doğrulama sağlayıcısı ve proje yöneticisi e-posta verisine erişebilir.'
+      skip:'İçeriğe geç',
+       ageEyebrow:'YAŞ SINIRLAMASI',
+       ageTitle:'Yalnızca 18 yaş ve üzeri',
+       ageText:'Bu kurgu serisi yetişkin izleyicilere yöneliktir. Devam etmek için 18 yaşında veya daha büyük olduğunuzu onaylayın.',
+       ageCheck:'18 yaşında veya daha büyük olduğumu kabul ediyorum.',
+       continue:'Devam et',
+       ageDisclaimer:'Bu beyan, resmî kimlik doğrulaması değildir.',
+       openingWelcomeKicker:'RESMÎ YENİDEN YAPIM ARŞİVİ',
+       openingWelcome:'IRKLAR ARASI SAVAŞ\nBÖLÜM SİTESİNE HOŞ GELDİNİZ',
+       presentKicker:'BİR İ-S-M-G YAPIM SUNUMU',
+       presents:'SUNAR',
+       creditsPresents:'SUNAR',
+       creditScript:'SENARYO',
+       creditStory:'HİKÂYE',
+       creditPlot:'KONU',
+       creditCharacter:'KARAKTER SENARYOLARI',
+       creditAnimation:'ANİMASYON',
+       creditAssistant:'YARDIMCI ANİMASYON',
+       creditMusic:'MÜZİK',
+       creditModel:'MODEL',
+       creditModelEditing:'MODEL DÜZENLEME',
+       creditProduction:'YAPIM',
+       creditEditing:'KURGU',
+       skipIntro:'Açılışı geç',
+       loading:'YÜKLENİYOR',
+       navEpisodes:'Bölümler',
+       navSeasons:'Sezonlar',
+       navCommunity:'Topluluk',
+       navContact:'İletişim',
+       themeAuto:'Otomatik',
+       themeDark:'Siyah',
+       themeLight:'Beyaz',
+       signIn:'Google ile giriş',
+       musicOn:'Müziği aç',
+       musicOff:'Müziği kapat',
+       copyrightOwner:'İ-S-M-G Yapım',
+       backendMissing:'Supabase ayarları tamamlanmadı.',
+       heroEyebrow:'İ-S-M-G YAPIM SUNAR',
+       heroTitle:'IRKLAR ARASI\nSAVAŞ',
+       heroSubtitle:'YENİDEN YAPIM BÖLÜMLERİ',
+       heroDescription:'Hikâyeyi bölümler ve sezonlar boyunca keşfedin.',
+       exploreEpisodes:'Bölümleri keşfet',
+       heroMeta:'Kurgusal aksiyon serisi',
+       catalogEyebrow:'SERİ ARŞİVİ',
+       episodesTitle:'Bölümler',
+       episodesNote:'1. Sezon · 3 bölüm',
+       episode1Title:'1. Bölüm',
+       episode2Title:'2. Bölüm',
+       episode3Title:'3. Bölüm',
+       summary:'ÖZET',
+       watchEpisode:'Bölümü izle ↗',
+       episode1Summary:"İlk bölümde Baran'ın geçmişte Kiara olduğunu ve nasıl bu hâle geldiğini öğreniyoruz. Uzaylı ırkında yaşanan kaosun nedenlerini, en büyük düşmanlarının kim olduğunu ve olayların nasıl bu noktaya geldiğini görüyoruz. Ayrıca uzaylı ırkındaki yasak aşkı öğrenen Baran, duruma müdahale ediyor. Baran ve arkadaşı Doruk, uzaylıları yok etmek için sağlam bir plan hazırlıyor. Ancak düşmanları Arkadaşlar Takımı, Baran'ı çağırıyor. Baran gittiğinde ise onun için zaman kısıtlanıyor.",
+       episode2Summary:"İkinci bölümde Kıyametin Yazarı ve Rax ırkıyla tanışıyoruz. Uzaylılar, İskelet ırkının yerine baskın düzenlemek için plan yapar. Ancak bazı uzaylıların toplantıya katılmaması şüphe uyandırır. Bu sırada uzaylıların arasına sızan Doruk, suikast planını devreye sokar fakat Ali'ye yakalanır ve ölüm saniyeleri başlar. Kıyametin Yazarı ırkından Elif ile Aslan ırkından Baran arasında hesaplaşma başlar ve Elif için ölüm sayacı devreye girer. Son olarak Uzaylı Alp ile İskelet ırkından Ardin arasında hesaplaşma başlar ve Alp için ölüm tuzağı sayacı çalışmaya başlar.",
+       episode3Summary:'Sezon finalinde Alp ve Solucan Alperen arasındaki mücadele devam ederken, Ali ve Doruk da ölümüne bir savaşa tutuşur. Aynı zamanda İskelet ırkına geçen Ayende, deneme sınavına girer.',
+       seasonEyebrow:'TAM SEZON ARŞİVİ',
+       seasonsTitle:'Sezonlar',
+       seasonCount:'1 sezon',
+       seasonTag:'1. SEZON',
+       seasonSummaryLabel:'SEZON ÖZETİ',
+       season1Title:'1. Sezon',
+       season1Summary:"İlk sezonda Baran'ın geçmişte Kiara olduğunu ve geçmişine dair bilinmeyenleri öğreniyoruz. Uzaylı ırkında yaşanan kaos, düşmanlıklar ve yasak aşk olayların seyrini değiştirirken Baran ve Doruk, uzaylıları yok etmek için plan yapar. Ancak yaşanan baskın planları, suikast girişimleri ve beklenmedik karşılaşmalar işleri tehlikeli bir noktaya taşır. Baran ile Elif, Alp ile Ardin arasında hesaplaşmalar başlarken Doruk ve Ali ölümcül bir mücadeleye girer. Alp ve Solucan Alperen arasındaki savaş da devam eder. Bu sırada Ayende, İskelet ırkına geçerek deneme sınavına girer. Kıyametin Yazarı Nur ise Elif'in yerini bulur ve oraya gelmek üzeredir. Sezon boyunca Baran'ın geçmişini ve kim olduğunu daha yakından öğreniyoruz. iskelet ırkı ve uzaylı ırkının savaşı ise artık son noktaya gelir..",
+       combined:'1–3 BÖLÜM BİRLEŞİMİ',
+       remastered:'DÜZELTİLMİŞ KALİTE',
+       hiddenScene:'GİZLİ SAHNE',
+       communityRating:'TOPLULUK DEĞERLENDİRMESİ',
+       rateSeason:'1. Sezon değerlendirmesi',
+       ratingHelp:'0 ile 10 arasında, yarım puanlar dâhil bir değerlendirme seçin.',
+       noRatings:'Henüz değerlendirme yok',
+       submitRating:'Puanı gönder',
+       communityEyebrow:'İZLEYİCİ KATILIMI',
+       communityTitle:'Topluluk',
+       publicPosts:'Herkese açık paylaşımlar',
+       shareThought:'Fikrini paylaş',
+       category:'Kategori',
+       theory:'Teori',
+       improvement:'İyileştirme önerisi',
+       request:'İstek',
+       requestNote:'İstek notu',
+       yourMessage:'Gönderin',
+       messagePlaceholder:'En fazla 100 karakter...',
+       publish:'Yayımla',
+       loginToPost:'Paylaşım yapmak için Google ile giriş gerekir.',
+       communityFeed:'Topluluk paylaşımları',
+       refresh:'Yenile',
+       feedEmpty:'Henüz paylaşım yok. İlk paylaşımı sen yap.',
+       contactEyebrow:'İ-S-M-G YAPIM',
+       contactTitle:'Resmî iletişim',
+       officialContact:'Resmî marka iletişimi',
+       officialAccounts:'Resmî marka hesapları',
+       rights:'Tüm hakları saklıdır.',
+       modelThanks:"Karakter modelleri için Stumble Guys'a teşekkür ederiz.",
+       fictionNotice:'Bu yapım kurgusal bir seridir. Stumble Guys, ilgili hak sahibinin markasıdır.',
+       authTitle:'Oturum açın',
+       authText:'Sezon değerlendirmesi ve topluluk paylaşımı için Google hesabınızla giriş yapın.',
+       continueGoogle:'Google ile devam et',
+       later:'Daha sonra',
+       emailPrivacy:'E-posta adresiniz diğer ziyaretçilere gösterilmez. Kimlik doğrulama sağlayıcısı ve proje yöneticisi e-posta verisine erişebilir.'
     },
     en: {
-      skip:'Skip to content', ageEyebrow:'AGE RESTRICTION', ageTitle:'For ages 18 and over only', ageText:'This fictional series is intended for adult audiences. Confirm that you are at least 18 years old to continue.', ageCheck:'I confirm that I am 18 years of age or older.', continue:'Continue', ageDisclaimer:'This declaration is not formal identity or age verification.', openingWelcomeKicker:'OFFICIAL REBOOT ARCHIVE', openingWelcome:'WELCOME TO THE\nINTERRACIAL WAR EPISODE SITE', presentKicker:'AN I-S-M-G PRODUCTION', presents:'PRESENTS', creditsPresents:'PRESENTS', creditScript:'WRITTEN BY', creditStory:'STORY', creditPlot:'PLOT', creditCharacter:'CHARACTER SCRIPTS', creditAnimation:'ANIMATION', creditAssistant:'ASSISTANT ANIMATION', creditMusic:'MUSIC', creditModel:'MODEL', creditModelEditing:'MODEL EDITING', creditProduction:'PRODUCTION', creditEditing:'EDITING', skipIntro:'Skip intro', loading:'LOADING', navEpisodes:'Episodes', navSeasons:'Seasons', navCommunity:'Community', navContact:'Contact', themeAuto:'Auto', themeDark:'Black', themeLight:'White', signIn:'Sign in with Google', musicOn:'Enable music', musicOff:'Mute music', copyrightOwner:'I-S-M-G Production', backendMissing:'Supabase is not configured yet.', heroEyebrow:'AN I-S-M-G PRODUCTION', heroTitle:'INTERRACIAL\nWAR', heroSubtitle:'REMAKE EPISODES', heroDescription:'Explore the story across episodes and seasons.', exploreEpisodes:'Explore episodes', heroMeta:'Fictional action series', catalogEyebrow:'SERIES ARCHIVE', episodesTitle:'Episodes', episodesNote:'Season 1 · 3 episodes', episode1Title:'Episode 1', episode2Title:'Episode 2', episode3Title:'Episode 3', summary:'SUMMARY', watchEpisode:'Watch episode ↗', episode1Summary:"In the first episode, we learn that Baran was Kiara in the past and discover how he came to be this way. We see the causes of the chaos within the Alien race, who their greatest enemies are, and how events reached this point. After learning about a forbidden love within the Alien race, Baran intervenes. Baran and his friend Doruk devise a solid plan to destroy the Aliens. However, their enemies, the Friends Team, summon Baran. When Baran arrives, time begins to run out for him.", episode2Summary:"In the second episode, we meet the Author of the Apocalypse and the Rax race. The Aliens plan a raid on the Skeleton race's territory. However, the absence of some Aliens from the meeting raises suspicion. Meanwhile, Doruk infiltrates the Aliens and puts his assassination plan into motion, but Ali catches him and the countdown to death begins. A confrontation begins between Elif of the Author of the Apocalypse race and Baran of the Lion race, triggering a death countdown for Elif. Finally, a confrontation begins between Alp the Alien and Ardin of the Skeleton race, and a death-trap countdown starts for Alp.", episode3Summary:'In the season finale, the fight between Alp and Alperen the Worm continues, while Ali and Doruk engage in a fight to the death. Meanwhile, Ayende, who has joined the Skeleton race, takes a practice exam.', seasonEyebrow:'COMPLETE SEASON ARCHIVE', seasonsTitle:'Seasons', seasonCount:'1 season', seasonTag:'SEASON 1', seasonSummaryLabel:'SEASON SUMMARY', season1Title:'Season 1', season1Summary:"In the first season, we learn that Baran was Kiara in the past and discover the unknown parts of his history. As chaos, hostility, and forbidden love within the Alien race change the course of events, Baran and Doruk make a plan to destroy the Aliens. However, raid plans, assassination attempts, and unexpected encounters take matters to a dangerous point. Confrontations begin between Baran and Elif, and Alp and Ardin, while Doruk and Ali enter a deadly struggle. The battle between Alp and Alperen the Worm also continues. Meanwhile, Ayende joins the Skeleton race and takes a practice exam. Nur, the Author of the Apocalypse, finds Elif's location and is on her way there. Throughout the season, we learn more about Baran's past and who he is. The war between the Skeleton and Alien races is now reaching its final point..", combined:'EPISODES 1–3 COMPILATION', remastered:'REMASTERED QUALITY', hiddenScene:'HIDDEN SCENE', communityRating:'COMMUNITY RATING', rateSeason:'Season 1 rating', ratingHelp:'Choose a rating from 0 to 10, including half-point increments.', noRatings:'No ratings yet', submitRating:'Submit rating', communityEyebrow:'VIEWER PARTICIPATION', communityTitle:'Community', publicPosts:'Public posts', shareThought:'Share your thoughts', category:'Category', theory:'Theory', improvement:'Improvement suggestion', request:'Request', requestNote:'Request note', yourMessage:'Your message', messagePlaceholder:'Up to 100 characters...', publish:'Publish', loginToPost:'Sign in with Google to publish a post.', communityFeed:'Community posts', refresh:'Refresh', feedEmpty:'No posts yet. Be the first to share.', contactEyebrow:'I-S-M-G PRODUCTION', contactTitle:'Official contact', officialContact:'Official brand contact', officialAccounts:'Official brand accounts', rights:'All rights reserved.', modelThanks:'Thanks to Stumble Guys for the character models.', fictionNotice:'This is a fictional series. Stumble Guys is a trademark of its respective owner.', authTitle:'Sign in', authText:'Sign in with Google to rate a season or publish in the community.', continueGoogle:'Continue with Google', later:'Maybe later', emailPrivacy:'Your email address is not shown to other visitors. The authentication provider and project administrator may have access to it.'
+      skip:'Skip to content',
+       ageEyebrow:'AGE RESTRICTION',
+       ageTitle:'For ages 18 and over only',
+       ageText:'This fictional series is intended for adult audiences. Confirm that you are at least 18 years old to continue.',
+       ageCheck:'I confirm that I am 18 years of age or older.',
+       continue:'Continue',
+       ageDisclaimer:'This declaration is not formal identity or age verification.',
+       openingWelcomeKicker:'OFFICIAL REBOOT ARCHIVE',
+       openingWelcome:'WELCOME TO THE\nINTERRACIAL WAR EPISODE SITE',
+       presentKicker:'AN I-S-M-G PRODUCTION',
+       presents:'PRESENTS',
+       creditsPresents:'PRESENTS',
+       creditScript:'WRITTEN BY',
+       creditStory:'STORY',
+       creditPlot:'PLOT',
+       creditCharacter:'CHARACTER SCRIPTS',
+       creditAnimation:'ANIMATION',
+       creditAssistant:'ASSISTANT ANIMATION',
+       creditMusic:'MUSIC',
+       creditModel:'MODEL',
+       creditModelEditing:'MODEL EDITING',
+       creditProduction:'PRODUCTION',
+       creditEditing:'EDITING',
+       skipIntro:'Skip intro',
+       loading:'LOADING',
+       navEpisodes:'Episodes',
+       navSeasons:'Seasons',
+       navCommunity:'Community',
+       navContact:'Contact',
+       themeAuto:'Auto',
+       themeDark:'Black',
+       themeLight:'White',
+       signIn:'Sign in with Google',
+       musicOn:'Enable music',
+       musicOff:'Mute music',
+       copyrightOwner:'I-S-M-G Production',
+       backendMissing:'Supabase is not configured yet.',
+       heroEyebrow:'AN I-S-M-G PRODUCTION',
+       heroTitle:'INTERRACIAL\nWAR',
+       heroSubtitle:'REMAKE EPISODES',
+       heroDescription:'Explore the story across episodes and seasons.',
+       exploreEpisodes:'Explore episodes',
+       heroMeta:'Fictional action series',
+       catalogEyebrow:'SERIES ARCHIVE',
+       episodesTitle:'Episodes',
+       episodesNote:'Season 1 · 3 episodes',
+       episode1Title:'Episode 1',
+       episode2Title:'Episode 2',
+       episode3Title:'Episode 3',
+       summary:'SUMMARY',
+       watchEpisode:'Watch episode ↗',
+       episode1Summary:"In the first episode, we learn that Baran was Kiara in the past and discover how he came to be this way. We see the causes of the chaos within the Alien race, who their greatest enemies are, and how events reached this point. After learning about a forbidden love within the Alien race, Baran intervenes. Baran and his friend Doruk devise a solid plan to destroy the Aliens. However, their enemies, the Friends Team, summon Baran. When Baran arrives, time begins to run out for him.",
+       episode2Summary:"In the second episode, we meet the Author of the Apocalypse and the Rax race. The Aliens plan a raid on the Skeleton race's territory. However, the absence of some Aliens from the meeting raises suspicion. Meanwhile, Doruk infiltrates the Aliens and puts his assassination plan into motion, but Ali catches him and the countdown to death begins. A confrontation begins between Elif of the Author of the Apocalypse race and Baran of the Lion race, triggering a death countdown for Elif. Finally, a confrontation begins between Alp the Alien and Ardin of the Skeleton race, and a death-trap countdown starts for Alp.",
+       episode3Summary:'In the season finale, the fight between Alp and Alperen the Worm continues, while Ali and Doruk engage in a fight to the death. Meanwhile, Ayende, who has joined the Skeleton race, takes a practice exam.',
+       seasonEyebrow:'COMPLETE SEASON ARCHIVE',
+       seasonsTitle:'Seasons',
+       seasonCount:'1 season',
+       seasonTag:'SEASON 1',
+       seasonSummaryLabel:'SEASON SUMMARY',
+       season1Title:'Season 1',
+       season1Summary:"In the first season, we learn that Baran was Kiara in the past and discover the unknown parts of his history. As chaos, hostility, and forbidden love within the Alien race change the course of events, Baran and Doruk make a plan to destroy the Aliens. However, raid plans, assassination attempts, and unexpected encounters take matters to a dangerous point. Confrontations begin between Baran and Elif, and Alp and Ardin, while Doruk and Ali enter a deadly struggle. The battle between Alp and Alperen the Worm also continues. Meanwhile, Ayende joins the Skeleton race and takes a practice exam. Nur, the Author of the Apocalypse, finds Elif's location and is on her way there. Throughout the season, we learn more about Baran's past and who he is. The war between the Skeleton and Alien races is now reaching its final point..",
+       combined:'EPISODES 1–3 COMPILATION',
+       remastered:'REMASTERED QUALITY',
+       hiddenScene:'HIDDEN SCENE',
+       communityRating:'COMMUNITY RATING',
+       rateSeason:'Season 1 rating',
+       ratingHelp:'Choose a rating from 0 to 10, including half-point increments.',
+       noRatings:'No ratings yet',
+       submitRating:'Submit rating',
+       communityEyebrow:'VIEWER PARTICIPATION',
+       communityTitle:'Community',
+       publicPosts:'Public posts',
+       shareThought:'Share your thoughts',
+       category:'Category',
+       theory:'Theory',
+       improvement:'Improvement suggestion',
+       request:'Request',
+       requestNote:'Request note',
+       yourMessage:'Your message',
+       messagePlaceholder:'Up to 100 characters...',
+       publish:'Publish',
+       loginToPost:'Sign in with Google to publish a post.',
+       communityFeed:'Community posts',
+       refresh:'Refresh',
+       feedEmpty:'No posts yet. Be the first to share.',
+       contactEyebrow:'I-S-M-G PRODUCTION',
+       contactTitle:'Official contact',
+       officialContact:'Official brand contact',
+       officialAccounts:'Official brand accounts',
+       rights:'All rights reserved.',
+       modelThanks:'Thanks to Stumble Guys for the character models.',
+       fictionNotice:'This is a fictional series. Stumble Guys is a trademark of its respective owner.',
+       authTitle:'Sign in',
+       authText:'Sign in with Google to rate a season or publish in the community.',
+       continueGoogle:'Continue with Google',
+       later:'Maybe later',
+       emailPrivacy:'Your email address is not shown to other visitors. The authentication provider and project administrator may have access to it.'
     }
   };
 
-  const state = { lang: localStorage.getItem('ismg-lang') || 'tr', theme: localStorage.getItem('ismg-theme') || 'auto', supabase: null, session: null, openingTimer: [], openingDone: false, authPromptShown: false };
+  const state = { lang: localStorage.getItem('ismg-lang') || 'tr', theme: localStorage.getItem('ismg-theme') || 'auto', supabase: null, session: null, openingTimer: [], openingDone: false, openingAudioRetryBound: false, authPromptShown: false };
   const ageScreen = $('#age-screen');
   const openingScreen = $('#opening-screen');
   const loadingScreen = $('#loading-screen');
@@ -273,7 +1473,7 @@
         if (!state.authPromptShown) {
           state.authPromptShown = true;
           const promptSeen = sessionStorage.getItem('ismg-auth-prompt-seen');
-          if (!state.session && !promptSeen) openAuthModal();
+          if (state.supabase && !state.session && !promptSeen) openAuthModal();
         }
         loadCommunityPosts();
         loadSeasonRating();
@@ -301,7 +1501,22 @@
     $('#opening-progress').textContent = '01 / 03';
     openingAudio.volume = 0.55;
     openingAudio.currentTime = 0;
-    openingAudio.play().catch(() => toast(state.lang === 'tr' ? 'Açılış müziği başlatılamadı. Müzik dosyasını ve ses ayarını kontrol edin.' : 'The opening audio could not start. Check the audio file and volume setting.', 'error'));
+    openingAudio.play().catch(() => {
+      // Returning visitors may enter the intro without a fresh user gesture.
+      // Offer one interaction-based retry so mobile browser autoplay policies do not silently remove the intro music.
+      if (state.openingAudioRetryBound) return;
+      state.openingAudioRetryBound = true;
+      const retryOpeningAudio = () => {
+        if (state.openingDone || openingScreen.classList.contains('hidden')) return;
+        openingAudio.currentTime = 0;
+        openingAudio.play().catch(() => {});
+      };
+      document.addEventListener('pointerdown', retryOpeningAudio, { once: true });
+      document.addEventListener('keydown', retryOpeningAudio, { once: true });
+      toast(state.lang === 'tr'
+        ? 'Açılış müziği için ekrana bir kez dokunun.'
+        : 'Tap the screen once to enable the opening music.', 'error');
+    });
     state.openingTimer.push(setTimeout(() => {
       $('#opening-welcome').classList.add('hidden');
       $('#opening-present').classList.remove('hidden');
@@ -327,16 +1542,23 @@
       });
       const { data, error } = await state.supabase.auth.getSession();
       if (error) throw error;
-      state.session = data.session;
+      state.session = data?.session ?? null;
       updateAccountButton();
       if (state.session) closeAuthModal();
       state.supabase.auth.onAuthStateChange((_event, session) => {
-        state.session = session;
+        state.session = session ?? null;
         updateAccountButton();
-        if (session) closeAuthModal();
+        if (state.session) {
+          closeAuthModal();
+          loadCommunityPosts();
+          loadSeasonRating();
+        }
       });
     } catch (error) {
       console.error('Supabase initialization failed:', error);
+      state.supabase = null;
+      state.session = null;
+      updateAccountButton();
       toast(state.lang === 'tr' ? 'Oturum hizmetine bağlanılamadı. Supabase ayarlarını kontrol edin.' : 'Could not connect to authentication. Check Supabase configuration.', 'error');
     }
   }
@@ -367,15 +1589,27 @@
       toast(state.lang === 'tr' ? 'Google girişi henüz yapılandırılmadı. Önce Supabase ve Google OAuth ayarlarını tamamlayın.' : 'Google sign-in is not configured yet. Complete Supabase and Google OAuth setup first.', 'error');
       return;
     }
-    const redirectTo = `${window.location.origin}${window.location.pathname}`;
-    const { error } = await state.supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
-    if (error) toast(error.message, 'error');
+    try {
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await state.supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+      if (error) throw error;
+    } catch (error) {
+      console.error('Google sign-in failed:', error);
+      toast(error?.message || (state.lang === 'tr' ? 'Google ile giriş başlatılamadı.' : 'Could not start Google sign-in.'), 'error');
+    }
   }
   async function signOut() {
     if (!state.supabase) return;
-    const { error } = await state.supabase.auth.signOut();
-    if (error) toast(error.message, 'error');
-    else toast(state.lang === 'tr' ? 'Oturum kapatıldı.' : 'Signed out.', 'success');
+    try {
+      const { error } = await state.supabase.auth.signOut();
+      if (error) throw error;
+      state.session = null;
+      updateAccountButton();
+      toast(state.lang === 'tr' ? 'Oturum kapatıldı.' : 'Signed out.', 'success');
+    } catch (error) {
+      console.error('Sign-out failed:', error);
+      toast(error?.message || (state.lang === 'tr' ? 'Oturum kapatılamadı.' : 'Could not sign out.'), 'error');
+    }
   }
   function fillRatingOptions() {
     const select = $('#rating-select');
@@ -388,16 +1622,23 @@
   }
   async function loadSeasonRating() {
     if (!state.supabase) return;
-    const { data, error } = await state.supabase.rpc('get_season_rating_summary', { p_season_slug: 'season-1' });
-    if (error) { console.error(error); return; }
-    const summary = Array.isArray(data) ? data[0] : data;
-    const average = summary?.average_rating === null || summary?.average_rating === undefined ? null : Number(summary.average_rating);
-    const count = Number(summary?.rating_count || 0);
-    $('#rating-average').textContent = average === null || !Number.isFinite(average) ? '—' : average.toFixed(2);
-    $('#rating-count').textContent = state.lang === 'tr' ? `${count} değerlendirme` : `${count} ratings`;
-    if (state.session) {
-      const { data: own } = await state.supabase.from('season_ratings').select('rating').eq('season_slug', 'season-1').eq('user_id', state.session.user.id).maybeSingle();
-      if (own?.rating !== undefined && own?.rating !== null) $('#rating-select').value = Number(own.rating).toFixed(2);
+    try {
+      const { data, error } = await state.supabase.rpc('get_season_rating_summary', { p_season_slug: 'season-1' });
+      if (error) throw error;
+      const summary = Array.isArray(data) ? data[0] : data;
+      const average = summary?.average_rating === null || summary?.average_rating === undefined ? null : Number(summary.average_rating);
+      const count = Number(summary?.rating_count || 0);
+      $('#rating-average').textContent = average === null || !Number.isFinite(average) ? '—' : average.toFixed(2);
+      $('#rating-count').textContent = state.lang === 'tr' ? `${count} değerlendirme` : `${count} ratings`;
+      if (state.session) {
+        const { data: own, error: ownError } = await state.supabase.from('season_ratings').select('rating').eq('season_slug', 'season-1').eq('user_id', state.session.user.id).maybeSingle();
+        if (ownError) throw ownError;
+        if (own?.rating !== undefined && own?.rating !== null) $('#rating-select').value = Number(own.rating).toFixed(2);
+      }
+    } catch (error) {
+      console.error('Season rating load failed:', error);
+      $('#rating-average').textContent = '—';
+      $('#rating-count').textContent = state.lang === 'tr' ? 'Puanlar yüklenemedi' : 'Ratings unavailable';
     }
   }
   async function submitSeasonRating() {
@@ -409,11 +1650,17 @@
     if (!Number.isFinite(rating) || rating < 0 || rating > 10 || Math.round(rating * 2) !== rating * 2) return;
     const button = $('#submit-rating');
     button.disabled = true;
-    const { error } = await state.supabase.from('season_ratings').upsert({ season_slug: 'season-1', user_id: state.session.user.id, rating, updated_at: new Date().toISOString() }, { onConflict: 'season_slug,user_id' });
-    button.disabled = false;
-    if (error) { console.error(error); toast(state.lang === 'tr' ? 'Puan kaydedilemedi. Veritabanı kurulumunu kontrol edin.' : 'Could not save rating. Check database setup.', 'error'); return; }
-    toast(state.lang === 'tr' ? 'Sezon puanınız kaydedildi.' : 'Your season rating was saved.', 'success');
-    await loadSeasonRating();
+    try {
+      const { error } = await state.supabase.from('season_ratings').upsert({ season_slug: 'season-1', user_id: state.session.user.id, rating, updated_at: new Date().toISOString() }, { onConflict: 'season_slug,user_id' });
+      if (error) throw error;
+      toast(state.lang === 'tr' ? 'Sezon puanınız kaydedildi.' : 'Your season rating was saved.', 'success');
+      await loadSeasonRating();
+    } catch (error) {
+      console.error('Season rating save failed:', error);
+      toast(state.lang === 'tr' ? 'Puan kaydedilemedi. Veritabanı kurulumunu kontrol edin.' : 'Could not save rating. Check database setup.', 'error');
+    } finally {
+      button.disabled = false;
+    }
   }
   const categoryLabels = {
     tr: { theory:'Teori', improvement:'İyileştirme önerisi', request:'İstek', note:'İstek notu' },
@@ -429,26 +1676,27 @@
       list.innerHTML = `<p class="empty-state">${state.lang === 'tr' ? 'Topluluk sistemi henüz yapılandırılmadı.' : 'The community system is not configured yet.'}</p>`;
       return;
     }
-    const { data, error } = await state.supabase.from('community_feed').select('id,category,content,created_at').order('created_at', { ascending: false }).limit(100);
-    if (error) {
-      console.error(error);
+    try {
+      const { data, error } = await state.supabase.from('community_feed').select('id,category,content,created_at').order('created_at', { ascending: false }).limit(100);
+      if (error) throw error;
+      if (!data?.length) {
+        list.innerHTML = `<p class="empty-state">${t('feedEmpty')}</p>`;
+        return;
+      }
+      list.replaceChildren();
+      data.forEach(post => {
+        const article = document.createElement('article');
+        article.className = 'feedback-item';
+        const top = document.createElement('div'); top.className = 'feedback-item-top';
+        const category = document.createElement('span'); category.className = 'feedback-category'; category.textContent = categoryLabels[state.lang][post.category] || post.category;
+        const date = document.createElement('time'); date.className = 'feedback-date'; date.dateTime = post.created_at; date.textContent = formatDate(post.created_at);
+        const content = document.createElement('p'); content.textContent = post.content;
+        top.append(category, date); article.append(top, content); list.append(article);
+      });
+    } catch (error) {
+      console.error('Community feed load failed:', error);
       list.innerHTML = `<p class="empty-state">${state.lang === 'tr' ? 'Paylaşımlar yüklenemedi. Veritabanı tablolarını kontrol edin.' : 'Could not load posts. Check your database tables.'}</p>`;
-      return;
     }
-    if (!data?.length) {
-      list.innerHTML = `<p class="empty-state">${t('feedEmpty')}</p>`;
-      return;
-    }
-    list.replaceChildren();
-    data.forEach(post => {
-      const article = document.createElement('article');
-      article.className = 'feedback-item';
-      const top = document.createElement('div'); top.className = 'feedback-item-top';
-      const category = document.createElement('span'); category.className = 'feedback-category'; category.textContent = categoryLabels[state.lang][post.category] || post.category;
-      const date = document.createElement('time'); date.className = 'feedback-date'; date.dateTime = post.created_at; date.textContent = formatDate(post.created_at);
-      const content = document.createElement('p'); content.textContent = post.content;
-      top.append(category, date); article.append(top, content); list.append(article);
-    });
   }
   async function submitFeedback(event) {
     event.preventDefault();
@@ -458,12 +1706,18 @@
     const content = $('#feedback-content').value.trim();
     if (!content || content.length > 100) { toast(state.lang === 'tr' ? 'Gönderi 1–100 karakter arasında olmalı.' : 'Your post must contain 1–100 characters.', 'error'); return; }
     const button = $('#feedback-form button[type="submit"]'); button.disabled = true;
-    const { error } = await state.supabase.from('community_posts').insert({ user_id: state.session.user.id, category, content });
-    button.disabled = false;
-    if (error) { console.error(error); toast(state.lang === 'tr' ? 'Gönderi yayımlanamadı. Veritabanı kurulumunu kontrol edin.' : 'Could not publish. Check database setup.', 'error'); return; }
-    $('#feedback-content').value = ''; $('#character-count').textContent = '0 / 100';
-    toast(state.lang === 'tr' ? 'Paylaşımın yayımlandı.' : 'Your post has been published.', 'success');
-    await loadCommunityPosts();
+    try {
+      const { error } = await state.supabase.from('community_posts').insert({ user_id: state.session.user.id, category, content });
+      if (error) throw error;
+      $('#feedback-content').value = ''; $('#character-count').textContent = '0 / 100';
+      toast(state.lang === 'tr' ? 'Paylaşımın yayımlandı.' : 'Your post has been published.', 'success');
+      await loadCommunityPosts();
+    } catch (error) {
+      console.error('Community post publish failed:', error);
+      toast(state.lang === 'tr' ? 'Gönderi yayımlanamadı. Veritabanı kurulumunu kontrol edin.' : 'Could not publish. Check database setup.', 'error');
+    } finally {
+      button.disabled = false;
+    }
   }
   function setupEvents() {
     const ageConfirm = $('#age-confirm');
